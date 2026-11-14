@@ -1,0 +1,22 @@
+[project]
+name = "enchant-flight-mcp"
+version = "0.1.0"
+description = "ENCHANT flight discovery MCP server"
+requires-python = ">=3.11"
+dependencies = ["mcp[cli]>=1.9,<2", "httpx>=0.27,<1", "python-dotenv>=1,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.0.3,<10", "pytest-asyncio>=0.23,<2"]
+
+[project.scripts]
+enchant-mcp = "enchant_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/enchant_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
